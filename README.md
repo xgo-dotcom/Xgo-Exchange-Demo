@@ -212,3 +212,7 @@ Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contri
 - Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
 - PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
 
+
+## Package picture
+
+Xgo Exchange Demo uses the Xgo realistic professional v4 picture (deep navy/gold, adult presentation, no cartoon/kid look), embedded as the hero/guide picture in `index.html`. Image: AI-generated realistic picture — not a photograph. Honest limits: Xgo Exchange — Aussie Demo Crypto Exchange Template Current app version: v1000.0 (13 Dec 2026) — weekly….
