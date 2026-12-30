@@ -75,7 +75,10 @@ h1{font-size:20px;margin:2px 0 4px}h2{font-size:16px;margin:14px 0 6px}
 .bigprice{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
 .chg{font-size:15px;font-weight:700}
 #spark{width:100%;height:220px;display:block;background:rgba(24,26,32,.45);border:1px solid var(--line);border-radius:8px;margin-top:8px;touch-action:manipulation;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 40px rgba(0,229,255,.05)}
-button{touch-action:manipulation}
+button{touch-action:manipulation;transition:transform .15s ease,background .2s ease,border-color .2s ease}
+.card{box-shadow:0 8px 24px rgba(0,0,0,.28);transition:border-color .25s ease}
+#pairPrice{transition:color .3s ease}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pill.up{background:rgba(14,203,129,.15);color:var(--green)}.pill.down{background:rgba(246,70,93,.15);color:var(--red)}.pill.close{background:rgba(240,185,11,.15);color:var(--yellow)}
 .updown{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .updown button{min-height:36px;font-size:14px;font-weight:800;border:0;border-radius:8px;color:#fff;padding:6px 10px}
@@ -448,7 +451,7 @@ h1{letter-spacing:-.2px}
     <button id="modeShort" class="on-short" onclick="setTradeMode('short',this)" aria-pressed="true"><svg class="mini-ic"><use href="#ic-short"/></svg> Short-term</button>
     <button id="modeLong" onclick="setTradeMode('long',this)" aria-pressed="false"><svg class="mini-ic"><use href="#ic-long"/></svg> Long-term</button>
   </div>
-  <div class="pairchips expert-only" id="pairChips"></div>
+  <div class="pairchips" id="pairChips" aria-label="Choose trading pair"></div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><span id="pairName" style="font-weight:800;font-size:18px">BTC/AUD</span><span class="chg" id="pairChg">—</span></div>
     <div class="bigprice" id="pairPrice">—</div>
@@ -458,7 +461,8 @@ h1{letter-spacing:-.2px}
       <div class="ms"><span>24h Volume</span><b id="statVol">—</b></div>
     </div>
     <p class="note" style="font-size:11px;margin-top:6px">24h figures are demo values, calculated from the demo price history — not live exchange data.</p>
-    <div class="pairchips expert-only" id="chartRanges" style="margin-top:8px">
+    <div style="font-weight:800;margin-top:10px">3D steps trading graph <span class="note">demo price history · drag to tilt</span></div>
+    <div class="pairchips" id="chartRanges" style="margin-top:8px">
       <button data-r="live" onclick="setChartRange('live',this)">● LIVE</button>
       <button data-r="5m" onclick="setChartRange('5m',this)">5M</button>
       <button data-r="15m" onclick="setChartRange('15m',this)">15M</button>
@@ -471,18 +475,18 @@ h1{letter-spacing:-.2px}
       <button data-r="30d" onclick="setChartRange('30d',this)">30D</button>
       <button data-r="1m" onclick="setChartRange('1m',this)">1M</button>
     </div>
-    <div class="pairchips expert-only" id="chartTypes" style="margin-top:2px">
+    <div class="pairchips" id="chartTypes" style="margin-top:2px">
       <button id="typeLine" class="on" onclick="setChartType('line',this)">Line</button>
       <button id="typeCandles" onclick="setChartType('candles',this)">Candles</button>
       <button id="maToggle" onclick="toggleMa()" aria-pressed="false" title="Show or hide the 20-period moving average on the chart">MA (20)</button>
       <button id="ma50Toggle" onclick="toggleMa50()" aria-pressed="false" title="Show or hide the 50-period moving average on the chart">MA (50)</button>
     </div>
-    <canvas id="spark" class="expert-only" width="640" height="220" onclick="chartTap(event)"></canvas>
-    <div class="note expert-only" id="chartLegend" style="font-size:11px;margin-top:6px">3D stairway · transparent glass steps · <span style="color:var(--green);font-weight:800">▲ Buy</span> · <span style="color:var(--red);font-weight:800">▼ Sell</span> · <span style="color:var(--yellow);font-weight:800">● High</span> · <span style="color:#38bdf8;font-weight:800">● Low</span></div>
-    <div class="note expert-only" id="chartTap" style="font-size:11px">Tap the chart to see a price.</div>
+    <canvas id="spark" width="640" height="240" role="img" aria-label="3D steps trading graph for the selected pair, demo price history. Drag sideways to tilt the steps, tap to see a price." onclick="chartTap(event)"></canvas>
+    <div class="note" id="chartLegend" style="font-size:11px;margin-top:6px">3D steps · transparent glass stairway · <span style="color:var(--green);font-weight:800">▲ Buy</span> · <span style="color:var(--red);font-weight:800">▼ Sell</span> · <span style="color:var(--yellow);font-weight:800">● High</span> · <span style="color:#38bdf8;font-weight:800">● Low</span></div>
+    <div class="note" id="chartTap" style="font-size:11px">Tap the chart to see a price.</div>
     <div class="note expert-only" id="highLowSummary" style="font-size:12px;margin-top:6px">No demo trades yet — your highest and lowest trade prices will show here.</div>
   </div>
-  <div class="expert-only" id="depthBox"><h2>Order book <span class="note">demo depth</span></h2><div class="card" id="depthList"><p class="note">Loading depth…</p></div></div>
+  <div id="depthBox"><h2>Order book <span class="note">demo depth</span></h2><div class="card" id="depthList"><p class="note">Loading depth…</p></div></div>
   <h2 class="expert-only">Buy / Sell markers <span class="note">demo</span></h2>
   <div class="card expert-only" id="markerList"><p class="note">No buy or sell markers yet for this coin — make a demo trade above and a marker will appear on the chart.</p></div>
   <div class="seg expert-only"><button id="buySeg" class="buy-on" onclick="setSide('buy')">Buy</button><button id="sellSeg" onclick="setSide('sell')">Sell</button></div>
@@ -501,6 +505,7 @@ h1{letter-spacing:-.2px}
   <div class="card expert-only" id="holdingsList"><p class="note">No demo holdings yet — make your first buy above.</p></div>
   <h2 class="expert-only">Recent demo trades</h2>
   <div class="card expert-only" id="recentTrades"><p class="note">No demo trades yet.</p></div>
+  <div class="card"><b>Xgo Exchange subscription</b><p class="note">Demo only — A$10,000 virtual funds, no real money or real trading. Subscribe to support Xgo Australia.</p><div style="display:grid;gap:8px"><a class="cta" style="display:block;text-align:center;text-decoration:none;background:var(--yellow);color:#111" href="https://buy.stripe.com/9B614nbvdaw16A69BE33W03" target="_blank" rel="noopener">Exchange A$10/month</a><a class="cta" style="display:block;text-align:center;text-decoration:none;background:#2563eb;color:#fff" href="https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00" target="_blank" rel="noopener">Premium A$20/month — full access</a></div></div>
   <h2>Recent market trades <span class="note">demo feed · simulated</span></h2>
   <div class="card" id="marketFeed"><p class="note">Loading demo market feed…</p></div>
   <h2>Live activity log <span class="note">Demo log · simulated entries only</span></h2>
@@ -799,7 +804,7 @@ h1{letter-spacing:-.2px}
     <p>Order book, 24h volume and the market feed are simulated demo data — not a real exchange, not live prices.</p>
     <p>Demo only — A$10,000 virtual funds, no real money.</p>
     <p>© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</p>
-    <p><a href="https://mrj101-dotcom.github.io/Xgo-Exchange-Demo/" style="color:var(--yellow)">Live demo: mrj101-dotcom.github.io/Xgo-Exchange-Demo/</a></p>
+    <p><a href="https://xgo-dotcom.github.io/Xgo-Exchange-Demo/app/" style="color:var(--yellow)">Live demo: xgo-dotcom.github.io/Xgo-Exchange-Demo/app/</a></p>
     <p><button class="ghost" style="padding:4px 10px;min-height:30px;font-size:12px" onclick="checkForUpdate()">Check for update</button></p>
   </div>
   <button class="ghost" style="margin-top:8px" onclick="showTab('trade')">← Back to trading</button>
@@ -1557,7 +1562,7 @@ const ctx=(!document.hidden&&_tradeOn)?sparkCtx(cv):null;if(!ctx){window._chartM
 // translucent front face and a darker side face, extruded up-right by
 // (D3X, D3Y) so the chart reads as stairs climbing in 3D. Fills stay
 // low-opacity so the electric-blue Xgo background shows through.
-const D3X=12, D3Y=-10, plotW=cv.width-58;
+const D3X=window._chartDepthX==null?18:window._chartDepthX, D3Y=window._chartDepthY==null?-14:window._chartDepthY, plotW=cv.width-58;
 const y=v=>cv.height-8-((v-min)/rg)*(cv.height-16);
 const floorY=cv.height-8;
 window._chart3d={mode:chartType,transparent:true,depth:{x:D3X,y:D3Y},steps:chartType==='candles'?12:28};
@@ -1574,11 +1579,11 @@ function glassBlock(x0,x1,topY,botY,up){
   ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.stroke();
   // front face (translucent glass — see-through)
   ctx.beginPath();ctx.rect(x0,topY,Math.max(1,x1-x0),Math.max(1,botY-topY));ctx.closePath();
-  ctx.fillStyle=up?'rgba(14,203,129,.20)':'rgba(246,70,93,.20)';ctx.fill();
+  ctx.fillStyle=up?'rgba(14,203,129,.34)':'rgba(246,70,93,.34)';ctx.fill();
   ctx.strokeStyle=up?'rgba(14,203,129,.55)':'rgba(246,70,93,.55)';ctx.stroke();
   // top face (brightest, glowing edge — the stair tread)
   ctx.beginPath();ctx.moveTo(x0,topY);ctx.lineTo(x1,topY);ctx.lineTo(x1+D3X,topY+D3Y);ctx.lineTo(x0+D3X,topY+D3Y);ctx.closePath();
-  ctx.fillStyle=up?'rgba(14,203,129,.38)':'rgba(246,70,93,.38)';ctx.fill();
+  ctx.fillStyle=up?'rgba(14,203,129,.55)':'rgba(246,70,93,.55)';ctx.fill();
   ctx.save();ctx.shadowColor=up?'#0ecb81':'#f6465d';ctx.shadowBlur=8;ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
 }
 if(chartType==='candles'){
@@ -1598,7 +1603,7 @@ if(chartType==='candles'){
   const tops=[];
   steps.forEach((v,i)=>{const x0=i/steps.length*plotW, x1=(i+1)/steps.length*plotW;const up=i===0?v>=data[0]:v>=steps[i-1];glassBlock(x0,Math.max(x0+2,x1-2),y(v),floorY,up);tops.push([x0+(x1-x0)/2,y(v)]);});
   // Glowing stepped top edge, joining the stair treads in order.
-  ctx.save();ctx.beginPath();tops.forEach((t,i)=>{i?ctx.lineTo(t[0],t[1]):ctx.moveTo(t[0],t[1]);});ctx.strokeStyle='rgba(56,189,248,.9)';ctx.lineWidth=2;ctx.shadowColor='#00e5ff';ctx.shadowBlur=10;ctx.stroke();ctx.restore();
+  ctx.save();ctx.beginPath();tops.forEach((t,i)=>{i?ctx.lineTo(t[0],t[1]):ctx.moveTo(t[0],t[1]);});ctx.strokeStyle='rgba(56,189,248,.9)';ctx.lineWidth=2;ctx.shadowColor='#00e5ff';ctx.shadowBlur=10;ctx.stroke();const _lp=tops[tops.length-1];if(_lp){const _pr=4+Math.sin(Date.now()/300)*1.5;ctx.beginPath();ctx.arc(_lp[0],_lp[1],_pr,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#00e5ff';ctx.stroke();}ctx.restore();
   // Soft translucent blue wash under the stairs (still see-through).
   ctx.save();ctx.beginPath();tops.forEach((t,i)=>{i?ctx.lineTo(t[0],t[1]):ctx.moveTo(t[0],t[1]);});ctx.lineTo(plotW,floorY);ctx.lineTo(0,floorY);ctx.closePath();ctx.fillStyle='rgba(56,189,248,.07)';ctx.fill();ctx.restore();
 }
@@ -1635,6 +1640,8 @@ try{const _vt=$('appVersionTag');if(_vt)_vt.textContent=APP_VERSION;const _as=$(
 try{seedMarketFeed();}catch(e){}loadPrices();setInterval(tick,1000);setInterval(loadPrices,45000);
 // v1000.0: redraw the chart once after a window resize settles (desktop),
 // instead of repainting on every resize event.
+// Drag sideways on the 3D steps graph to tilt its depth (touch + mouse).
+(function(){const cv=$('spark');if(!cv||!cv.addEventListener)return;let dragX=null;const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;cv.style.touchAction='pan-y';cv.addEventListener('pointerdown',e=>{dragX=e.clientX;});cv.addEventListener('pointermove',e=>{if(dragX==null||reduced)return;const dx=e.clientX-dragX;if(Math.abs(dx)<4)return;dragX=e.clientX;window._chartDepthX=Math.max(4,Math.min(30,(window._chartDepthX==null?18:window._chartDepthX)+dx*0.15));window._chartDepthY=-window._chartDepthX*0.78;drawSpark();});['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{dragX=null;}));})();
 let _resizeTimer=null;
 window.addEventListener('resize',()=>{clearTimeout(_resizeTimer);_resizeTimer=setTimeout(()=>{drawSpark();drawDeskSpark();},150);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(_demoLogPending)renderDemoLog();updateTradeUI(true);}});
