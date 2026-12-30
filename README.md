@@ -22,9 +22,9 @@ A Binance-style crypto exchange template, built for Australia. Candlestick chart
 
 **Demo only. No real money, no real trading, no real wallets.** Every trade uses A$10,000 of virtual funds and is saved in the browser only.
 
-## Pricing — Billionaires Club, US$9,999 one-off, exclusive
+## Pricing — Billionaires Club, US$9,999 subscription, exclusive
 
-**US$9,999 one-off (about A$15,000) — Billionaires Club exclusive licence. One buyer only.**
+**US$9,999 subscription (about A$15,000) — Billionaires Club exclusive licence. One buyer only.**
 
 - **One buyer, one sale.** Once sold, this demo is taken off the market — it will not be sold again.
 - **Exclusive licence.** The buyer gets the Xgo Exchange demo exclusively, rebranded to their name.
@@ -203,3 +203,16 @@ Do **not** present this template as a production exchange. A real-money exchange
 ## Contribute
 
 Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
+
+## 👑 Subscribe — A$20/month (Stripe or PayPal, subscription only)
+
+- **Subscribe with Stripe — A$20/month:** live now — [subscribe safely on Stripe](https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00) (pay only on Stripe checkout).
+- **Subscribe with PayPal — A$20/month:** checkout being set up by the owner (not live yet, no payment taken here).
+- Subscription only — no one-off purchase. Software package + app included; cancel any time with Stripe (or PayPal once live).
+- Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
+- PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
+
+
+## Package picture
+
+Xgo Exchange Demo uses the Xgo realistic professional v4 picture (deep navy/gold, adult presentation, no cartoon/kid look), embedded as the hero/guide picture in `index.html`. Image: AI-generated realistic picture — not a photograph. Honest limits: Xgo Exchange — Aussie Demo Crypto Exchange Template Current app version: v1000.0 (13 Dec 2026) — weekly….
